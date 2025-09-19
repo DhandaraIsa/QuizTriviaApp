@@ -1,0 +1,32 @@
+@model IEnumerable<QuizTriviaApp.Models.Question>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Trivia</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Trivia</h1>
+        <form method="post" action="/Quiz/SubmitAnswer">
+            @foreach (var question in Model)
+            {
+                <div class="question">
+                    <h2>@question.Text</h2>
+                    @foreach (var answer in question.Answers)
+                    {
+                        <div>
+                            <input type="radio" name="question_@question.Id" value="@answer.Id" id="answer_@answer.Id" />
+                            <label for="answer_@answer.Id">@answer.Text</label>
+                        </div>
+                    }
+                </div>
+            }
+            <button type="submit">Submit Answers</button>
+        </form>
+    </div>
+</body>
+</html>
