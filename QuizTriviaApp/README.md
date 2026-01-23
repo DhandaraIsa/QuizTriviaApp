@@ -1,67 +1,56 @@
-# Quiz Trivia App
+# Quiz Trivia App 🎯 (ASP.NET Core MVC)
 
-## Overview
-The Quiz Trivia App is a web-based application that allows users to participate in quizzes by answering questions. The application is built using C# and .NET, leveraging the MVC architecture to separate concerns and enhance maintainability.
+Aplicação web de **Quiz/Trivia** desenvolvida com **ASP.NET Core MVC**, organizada em camadas (Controllers, Models, Services e Data) para manter o código limpo, escalável e fácil de manter.
 
-## Project Structure
-The project is organized into several folders, each serving a specific purpose:
+O objetivo do app é permitir que usuários respondam perguntas de quiz, com fluxo de perguntas e respostas, e estrutura pronta para integrar banco de dados.
 
-- **Models**: Contains the data models for the application.
-  - `Question.cs`: Represents a quiz question.
-  - `Answer.cs`: Represents an answer to a quiz question.
-  - `User.cs`: Represents a user participating in the quiz.
+---
 
-- **Data**: Contains the database context and migration files.
-  - `QuizContext.cs`: Manages the database connection and access to the models.
-  - `Migrations`: Contains migration files for managing database schema changes.
+## ✨ Funcionalidades
 
-- **Services**: Contains business logic for the application.
-  - `QuizService.cs`: Manages quiz-related operations such as retrieving questions and calculating scores.
+- Exibição de quiz e perguntas (MVC)
+- Separação por camadas (Controller → Service → Data)
+- Estrutura pronta para persistência (Connection String no `appsettings.json`)
+- Rotas configuradas para iniciar em `Quiz/Index`
 
-- **Controllers**: Handles HTTP requests and responses.
-  - `QuizController.cs`: Manages quiz-related endpoints.
+---
 
-- **Views**: Contains the user interface components.
-  - `QuizView.cshtml`: Displays the quiz interface to the user.
+## 🧩 Tecnologias
 
-- **Program.cs**: The entry point of the application.
+- **C#**
+- **.NET / ASP.NET Core MVC**
+- **Razor Views**
+- Estrutura para integração com **SQL Server** (configurável)
 
-- **Startup.cs**: Configures services and the application's request pipeline.
+---
 
-- **appsettings.json**: Contains configuration settings for the application.
+## 📁 Estrutura do Projeto
 
-## Setup Instructions
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   ```
+QuizTriviaApp/
+├── Controllers/ # Controladores (rotas e fluxo)
+├── Models/ # Entidades / ViewModels
+├── Views/ # Telas (Razor)
+├── Services/ # Regras de negócio
+├── Data/ # Acesso a dados / contexto (se aplicável)
+├── Program.cs # Host da aplicação
+├── Startup.cs # Configuração de serviços e pipeline
+└── appsettings.json # Configurações (connection string, logs)
 
-2. Navigate to the project directory:
-   ```
-   cd QuizTriviaApp
-   ```
+## ▶️ Como executar
 
-3. Restore the dependencies:
-   ```
-   dotnet restore
-   ```
+### Pré-requisitos
+- .NET SDK instalado (recomendado: versão compatível com seu projeto)
+- Visual Studio 2022 ou VS Code (opcional)
 
-4. Update the database:
-   ```
-   dotnet ef database update
-   ```
+### Rodando pelo terminal
+1. Clone o repositório:
+```bash
+git clone https://github.com/SEU_USUARIO/QuizTriviaApp.git
 
-5. Run the application:
-   ```
-   dotnet run
-   ```
+cd QuizTriviaApp/QuizTriviaApp
 
-## Usage
-- Access the application in your web browser at `http://localhost:5000`.
-- Participate in quizzes by answering the questions presented on the quiz interface.
+Execute:
 
-## Contributing
-Contributions are welcome! Please submit a pull request or open an issue for any enhancements or bug fixes.
+dotnet run
 
-## License
-This project is licensed under the MIT License. See the LICENSE file for details.
+Abra no navegador a URL exibida no terminal (ex: https://localhost:5001).
